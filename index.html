@@ -21,12 +21,12 @@
     <section class="proof"><div><strong>응답 지연</strong><span>놓친 문의</span></div><div><strong>예약 이탈</strong><span>비어 있는 일정</span></div><div><strong>재방문 누락</strong><span>사라진 고객</span></div></section>
 
     <section id="diagnosis" class="diagnosis section">
-      <div class="section-intro"><p class="eyebrow">무료 손실 진단</p><h2>지난달 수치만 넣어주세요</h2><p>입력한 정보를 바탕으로 잠재 매출을 계산합니다. 개인정보는 결과를 본 뒤 체험 신청할 때만 받습니다.</p></div>
+      <div class="section-intro"><p class="eyebrow">무료 손실 진단</p><h2>정확한 숫자를 몰라도 괜찮아요</h2><p>알고 있는 것만 넣으세요. 모르는 항목은 업종별 보수적인 평균값으로 계산해드립니다. 개인정보는 결과를 본 뒤 체험 신청할 때만 받습니다.</p></div>
       <form id="calculator" novalidate>
         <div class="field"><label for="industry">업종</label><select id="industry" name="industry"><option value="academy">학원</option><option value="beauty">미용·피부샵</option><option value="realestate">부동산</option><option value="repair">자동차 정비</option></select></div>
-        <div class="field"><label for="inquiries">지난달 신규 문의 수</label><input id="inquiries" name="inquiries" type="number" min="1" value="100" required><small>전화, 문자, 네이버톡톡 등 합계</small></div>
-        <div class="field"><label for="conversion">문의 중 실제 예약·상담으로 이어진 비율 (%)</label><input id="conversion" name="conversion" type="number" min="0" max="100" value="55" required></div>
-        <div class="field"><label for="value">고객 1명당 평균 매출 (원)</label><input id="value" name="value" type="number" min="1000" value="350000" required><small>학원은 월 수강료, 미용은 1회 시술 평균 등</small></div>
+        <div class="field"><label for="inquiries">지난달 신규 문의 수 <span class="optional">정확히 몰라도 돼요</span></label><input id="inquiries" name="inquiries" type="number" min="1" value="100" required><small>전화, 문자, 네이버톡톡 등 합계</small><div class="quick-answers"><span>대략 하루에</span><button type="button" data-inquiries="45">1~2건</button><button type="button" data-inquiries="120">3~5건</button><button type="button" data-inquiries="240">6건 이상</button><button type="button" id="use-average">잘 모르겠어요</button></div></div>
+        <div class="field"><label for="conversion">문의 중 실제 예약·상담으로 이어진 비율 (%) <span class="optional">모르면 그대로 두세요</span></label><input id="conversion" name="conversion" type="number" min="0" max="100" value="55" required></div>
+        <div class="field"><label for="value">고객 1명당 평균 매출 (원) <span class="optional">모르면 그대로 두세요</span></label><input id="value" name="value" type="number" min="1000" value="350000" required><small>학원은 월 수강료, 미용은 1회 시술 평균 등</small></div>
         <button class="button primary full" type="submit">내 예상 손실액 보기</button>
       </form>
     </section>
