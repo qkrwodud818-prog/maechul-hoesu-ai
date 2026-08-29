@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="소상공인을 위한 무료 잠재 매출 손실 진단">
+  <title>매출 손실 무료 진단 | AI 예약·상담 도우미</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="#top">매출회수 AI <span>베타</span></a><a class="header-cta" href="#diagnosis">무료 진단하기</a></header>
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">1분 무료 진단 · 결제 정보 불필요</p>
+      <h1>놓치고 있는 문의가<br><em>얼마의 매출인지</em> 확인하세요.</h1>
+      <p class="hero-copy">부동산·학원·미용·정비업의 문의, 예약, 재방문 흐름을 바탕으로 잠재 손실과 회수 가능 금액을 추정합니다.</p>
+      <a class="button primary" href="#diagnosis">내 손실액 계산하기</a>
+      <p class="fine-print">결과는 추정치이며 실제 매출을 보장하지 않습니다.</p>
+    </section>
+
+    <section class="proof"><div><strong>응답 지연</strong><span>놓친 문의</span></div><div><strong>예약 이탈</strong><span>비어 있는 일정</span></div><div><strong>재방문 누락</strong><span>사라진 고객</span></div></section>
+
+    <section id="diagnosis" class="diagnosis section">
+      <div class="section-intro"><p class="eyebrow">무료 손실 진단</p><h2>지난달 수치만 넣어주세요</h2><p>입력한 정보를 바탕으로 잠재 매출을 계산합니다. 개인정보는 결과를 본 뒤 체험 신청할 때만 받습니다.</p></div>
+      <form id="calculator" novalidate>
+        <div class="field"><label for="industry">업종</label><select id="industry" name="industry"><option value="academy">학원</option><option value="beauty">미용·피부샵</option><option value="realestate">부동산</option><option value="repair">자동차 정비</option></select></div>
+        <div class="field"><label for="inquiries">지난달 신규 문의 수</label><input id="inquiries" name="inquiries" type="number" min="1" value="100" required><small>전화, 문자, 네이버톡톡 등 합계</small></div>
+        <div class="field"><label for="conversion">문의 중 실제 예약·상담으로 이어진 비율 (%)</label><input id="conversion" name="conversion" type="number" min="0" max="100" value="55" required></div>
+        <div class="field"><label for="value">고객 1명당 평균 매출 (원)</label><input id="value" name="value" type="number" min="1000" value="350000" required><small>학원은 월 수강료, 미용은 1회 시술 평균 등</small></div>
+        <button class="button primary full" type="submit">내 예상 손실액 보기</button>
+      </form>
+    </section>
+
+    <section id="result" class="result section hidden" aria-live="polite">
+      <p class="eyebrow">입력값 기준 추정 결과</p><h2><span id="industry-name">학원</span>은 지난달<br><strong id="lost-revenue">₩0</strong>의 잠재 매출을 놓쳤을 수 있습니다.</h2>
+      <div class="metrics"><article><span>추정 미회수 고객</span><strong id="lost-customers">0명</strong></article><article><span>AI 도입 시 회수 가능</span><strong id="recoverable">₩0 ~ ₩0 / 월</strong></article><article><span>가정</span><strong id="assumption">응답·후속관리 개선</strong></article></div>
+      <p class="result-note">입력값과 업종별 일반적인 이탈 가정을 이용한 참고용 추정치입니다. 실제 성과는 운영 방식·시장·서비스에 따라 달라질 수 있습니다.</p>
+      <button id="open-lead" class="button accent">7일 베타 체험 신청하기</button>
+    </section>
+
+    <section class="how section"><p class="eyebrow">체험 이후</p><h2>돈을 받기 전에, 의향부터 확인합니다.</h2><ol><li><b>1</b><span>무료 진단 결과 확인</span></li><li><b>2</b><span>7일 베타 체험 신청</span></li><li><b>3</b><span>월 29만 원 이용 의향 선택</span></li><li><b>4</b><span>신청 내용을 보고 개별 안내</span></li></ol><p>지금은 결제를 받지 않습니다. “월 29만 원으로 계속 이용할 의향”이 있는지 확인하는 검증 단계입니다.</p></section>
+  </main>
+
+  <dialog id="lead-dialog">
+    <button class="close" aria-label="닫기" type="button">×</button>
+    <p class="eyebrow">7일 베타 체험</p><h2>결제 없이 신청하세요</h2>
+    <p>신청 내용을 검토한 뒤 이용 시작 방법을 안내합니다. 베타 기간에는 실제 결제가 진행되지 않습니다.</p>
+    <!-- FormSubmit 수신 이메일을 아래 YOUR_EMAIL@example.com 자리에 넣으세요. -->
+    <form id="lead-form" action="https://formsubmit.co/abb818@naver.com" method="POST">
+      <input type="hidden" name="_subject" value="[매출회수 AI] 새 베타 체험 신청">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="진단 업종" id="lead-industry">
+      <input type="hidden" name="추정 잠재 손실액" id="lead-loss">
+      <div class="field"><label for="business">업체명</label><input id="business" name="업체명" required></div>
+      <div class="field"><label for="person">담당자 이름</label><input id="person" name="담당자명" required></div>
+      <div class="field"><label for="phone">연락처</label><input id="phone" name="연락처" inputmode="tel" placeholder="010-0000-0000" required></div>
+      <fieldset><legend>7일 후, 월 29만 원으로 계속 이용할 의향이 있나요?</legend><label><input type="radio" name="월 29만원 이용 의향" value="있습니다" required> 네, 성과가 보이면 이용하겠습니다.</label><label><input type="radio" name="월 29만원 이용 의향" value="상담 후 결정"> 먼저 상담 후 결정하겠습니다.</label><label><input type="radio" name="월 29만원 이용 의향" value="없음"> 아직은 없습니다.</label></fieldset>
+      <label class="consent"><input type="checkbox" required> 신청 안내를 위한 연락처 수집·이용에 동의합니다.</label>
+      <p class="fine-print">수집 항목: 업체명, 담당자명, 연락처, 이용 의향 · 목적: 베타 체험 신청 안내 · 보관: 신청 처리 후 90일. 신청 정보는 이메일 전송 서비스(FormSubmit)를 통해 전달됩니다.</p>
+      <button class="button primary full" type="submit">무료 체험 신청 보내기</button>
+    </form>
+  </dialog>
+  <footer>© 2026 매출회수 AI · 결과는 참고용 추정치입니다.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
