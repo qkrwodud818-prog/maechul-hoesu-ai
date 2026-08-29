@@ -14,6 +14,15 @@ $('#industry').addEventListener('change', (event) => {
   $('#inquiries').value = inquiries; $('#conversion').value = conversion; $('#value').value = value;
 });
 
+document.querySelectorAll('[data-inquiries]').forEach((button) => {
+  button.addEventListener('click', () => { $('#inquiries').value = button.dataset.inquiries; });
+});
+
+$('#use-average').addEventListener('click', () => {
+  const [inquiries, conversion, value] = industryDefaults[$('#industry').value];
+  $('#inquiries').value = inquiries; $('#conversion').value = conversion; $('#value').value = value;
+});
+
 $('#calculator').addEventListener('submit', (event) => {
   event.preventDefault();
   const industry = $('#industry').value;
